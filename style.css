@@ -1,0 +1,291 @@
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Light Theme Design Tokens */
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --border-color: #dbe3ef;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --spacing: 20px;
+}
+
+/* Dark Theme Design Tokens */
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --border-color: #334155;
+    --shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s ease,
+                color 0.4s ease;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 5%;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.4s ease;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.navbar {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--primary-color);
+}
+
+.theme-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.theme-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* Welcome Section */
+.welcome {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.welcome h1 {
+    color: var(--primary-color);
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    font-size: 17px;
+}
+
+/* Dashboard */
+.dashboard {
+    padding: 30px 6% 60px;
+}
+
+.dashboard h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Container */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing);
+    container-type: inline-size;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.4s ease;
+    animation: appear 0.8s ease both;
+}
+
+/* Entrance Animation */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Different Animation Delays */
+.card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/* Card Hover */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(37,99,235,0.2);
+}
+
+/* Card Icon */
+.card-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.status {
+    display: inline-block;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Card Buttons */
+.card button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card button:hover {
+    transform: scale(1.03);
+}
+
+/* HAS Selector */
+.card-container:has(.announcement-card) {
+    border-radius: 12px;
+}
+
+.card:has(.status) {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Container Query */
+@container (max-width: 550px) {
+    .card {
+        padding: 15px;
+    }
+
+    .card-icon {
+        font-size: 30px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+    .header {
+        justify-content: center;
+    }
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .header {
+        flex-direction: column;
+    }
+
+    .navbar {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 35px 15px;
+    }
+}
+
+/* Keyboard Accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    line-height: 2;
+}

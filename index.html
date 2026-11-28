@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🎓 Smart Campus</div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#clubs">Clubs</a>
+            <a href="#services">Services</a>
+        </nav>
+
+        <button id="themeToggle" class="theme-btn">
+            🌙 Dark Mode
+        </button>
+    </header>
+
+    <!-- Welcome Section -->
+    <main>
+        <section class="welcome" id="home">
+            <h1>Welcome to Smart Campus</h1>
+            <p>Your university life, all in one place.</p>
+        </section>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard">
+
+            <h2>Campus Dashboard</h2>
+
+            <div class="card-container">
+
+                <!-- Events Card -->
+                <div class="card event-card" id="events">
+                    <div class="card-icon">📅</div>
+                    <h3>Campus Events</h3>
+                    <p>Stay updated with upcoming university events and activities.</p>
+                    <span class="status">3 Upcoming Events</span>
+                    <button onclick="showDetails('Campus Events')">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Clubs Card -->
+                <div class="card" id="clubs">
+                    <div class="card-icon">🎭</div>
+                    <h3>Student Clubs</h3>
+                    <p>Explore technical, cultural and sports clubs on campus.</p>
+                    <span class="status">12 Active Clubs</span>
+                    <button onclick="showDetails('Student Clubs')">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Announcements Card -->
+                <div class="card announcement-card">
+                    <div class="card-icon">📢</div>
+                    <h3>Announcements</h3>
+                    <p>Get the latest university notices and important updates.</p>
+                    <span class="status">5 New Updates</span>
+                    <button onclick="showDetails('Announcements')">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Services Card -->
+                <div class="card" id="services">
+                    <div class="card-icon">🏫</div>
+                    <h3>Campus Services</h3>
+                    <p>Access library, transport, hostel and student services.</p>
+                    <span class="status">4 Services Available</span>
+                    <button onclick="showDetails('Campus Services')">
+                        View Details
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h3>🎓 Smart Campus Dashboard</h3>
+        <p>Making campus life smarter and easier.</p>
+        <p>© 2026 Smart Campus. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
